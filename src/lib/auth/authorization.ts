@@ -16,3 +16,10 @@ export async function requireAdministrator() {
   if (!Array.isArray(roles) || !roles.includes("admin")) redirect("/account?access=admin-only");
   return user;
 }
+
+export async function isAdministrator() {
+  if (!auth0) return false;
+  const session = await auth0.getSession();
+  const roles = session?.user?.[rolesClaim];
+  return Array.isArray(roles) && roles.includes("admin");
+}
