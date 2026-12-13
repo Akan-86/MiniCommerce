@@ -9,4 +9,4 @@ Morrow is the storefront brand for this learning project. The code repository is
 3. Copy `.env.example` to `.env.local` and add the Auth0 application values. See [Auth0 setup](docs/auth0-setup.md).
 4. Start the app with `npm run dev` and open `http://localhost:3000`.
 
-Auth0 credentials are needed for sign-in to work. Later PRD features such as the product database, cart, payments, and uploads are intentionally outside this first Lesson 37 slice.
+Auth0 credentials are needed for sign-in to work. Product administration for Lesson 38 also needs MongoDB and Vercel Blob settings; see [Lesson 38 setup](docs/lesson-38-products.md). Checkout, payments, and customer cart features remain for later PRD phases.
