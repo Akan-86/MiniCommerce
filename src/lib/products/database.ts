@@ -5,7 +5,9 @@ const globalForMongo = globalThis as typeof globalThis & { mongoClient?: MongoCl
 
 export async function getProductsCollection(): Promise<Collection<ProductRecord>> {
   const uri = process.env.MONGODB_URI;
-  if (!uri) throw new Error("MongoDB is not configured. Add MONGODB_URI to .env.local.");
+  if (!uri || uri.includes("cluster.example.mongodb.net") || uri.includes("username:password@")) {
+    throw new Error("MongoDB is not configured. Add your MongoDB connection string to .env.local.");
+  }
 
   const client = globalForMongo.mongoClient ?? new MongoClient(uri);
   globalForMongo.mongoClient = client;
