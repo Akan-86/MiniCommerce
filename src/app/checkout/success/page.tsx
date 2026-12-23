@@ -1,8 +1,17 @@
 import Link from "next/link";
+import { Suspense } from "react";
 import { getStripe } from "@/lib/products/stripe";
 import { ClearCart } from "@/components/clear-cart";
 
-export default async function CheckoutSuccess({ searchParams }: { searchParams: Promise<{ session_id?: string | string[] }> }) {
+type Props = { searchParams: Promise<{ session_id?: string | string[] }> };
+
+export default function CheckoutSuccess(props: Props) {
+  return <Suspense fallback={<main className="p-8">Checking payment status…</main>}>
+    <PaymentResult {...props} />
+  </Suspense>;
+}
+
+async function PaymentResult({ searchParams }: Props) {
   const { session_id } = await searchParams;
   let paid = false;
   if (typeof session_id === "string") {

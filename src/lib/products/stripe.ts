@@ -4,6 +4,7 @@ import type { ProductRecord } from "@/lib/products/types";
 export function getStripe() {
   const key = process.env.STRIPE_SECRET_KEY;
   if (!key) throw new Error("Stripe is not configured. Add STRIPE_SECRET_KEY to .env.local.");
+  if (!key.startsWith("sk_test_")) throw new Error("This lesson requires a Stripe test key.");
   return new Stripe(key);
 }
 

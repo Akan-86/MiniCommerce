@@ -18,4 +18,6 @@ Products created before Lesson 39 need to be synced. Use **Sync existing product
 
 Open `/shop`, add products to the cart, and open `/cart`. Adjust quantities and select **Checkout with Stripe**. Stripe hosts the payment page. For a simulated payment in test mode, use `4242 4242 4242 4242` with a future expiry date and any three digit CVC. See [Stripe testing](https://docs.stripe.com/testing#use-test-cards).
 
+Open `/checkout/test-guide` for the success, decline, and cancellation scenarios. This lesson accepts Stripe test keys only. A declined payment stays on Stripe Checkout, and canceling returns to the cart.
+
 This lesson shows the Checkout return status. Order fulfillment and order history are outside this lesson.

@@ -38,7 +38,7 @@ export async function POST(request: Request) {
         quantity: quantities.get(product._id.toHexString())!,
       })),
       success_url: `${baseUrl}/checkout/success?session_id={CHECKOUT_SESSION_ID}`,
-      cancel_url: `${baseUrl}/cart`,
+      cancel_url: `${baseUrl}/checkout/cancel`,
     });
     return Response.json({ url: session.url });
   } catch {
