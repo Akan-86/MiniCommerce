@@ -120,7 +120,7 @@ export default function HomePage() {
               <span className="inline-flex items-center gap-2 rounded-full bg-white px-3 py-1.5 text-xs font-semibold text-slate-700 shadow-sm"><span className="size-1.5 rounded-full bg-amber-500" /> THE EVERYDAY EDIT</span>
               <h1 className="mt-5 text-4xl font-semibold leading-[1.08] tracking-tight sm:text-5xl lg:text-6xl">A little better, <span className="text-slate-500">every day.</span></h1>
               <p className="mt-5 max-w-md text-base leading-7 text-slate-600">Useful things, thoughtful design, and good value. Discover your next everyday favorite.</p>
-              <div className="mt-7 flex flex-wrap items-center gap-3"><Button className="h-11 rounded-lg bg-slate-950 px-5 text-white hover:bg-slate-800" render={<Link href="#featured" />}>Shop featured <ArrowRight className="ml-2 size-4" /></Button><span className="text-xs text-slate-500">Curated for the way you live</span></div>
+              <div className="mt-7 flex flex-wrap items-center gap-3"><Button nativeButton={false} className="h-11 rounded-lg bg-slate-950 px-5 text-white hover:bg-slate-800" render={<Link href="#featured" />}>Shop featured <ArrowRight className="ml-2 size-4" /></Button><span className="text-xs text-slate-500">Curated for the way you live</span></div>
             </div>
             <div className="relative mx-auto flex h-56 w-full max-w-lg items-center justify-center sm:h-72 lg:h-80">
               <div className="absolute h-48 w-48 rounded-full bg-white/70 blur-2xl sm:h-64 sm:w-64" />
@@ -152,10 +152,10 @@ export default function HomePage() {
           </div>
         </section>
 
-        <section className="mb-8 flex flex-col justify-between gap-5 rounded-2xl bg-[#111827] px-6 py-7 text-white sm:flex-row sm:items-center sm:px-10"><div><p className="text-xs font-semibold uppercase tracking-[.14em] text-amber-400">Good things in your inbox</p><h2 className="mt-2 text-xl font-semibold">Get the latest finds and member-only offers.</h2></div><Button className="h-10 shrink-0 rounded-lg bg-amber-400 px-5 font-semibold text-slate-950 hover:bg-amber-300" render={<Link href="/login?screen_hint=signup" />}>Create your account</Button></section>
+        <section className="mb-8 flex flex-col justify-between gap-5 rounded-2xl bg-[#111827] px-6 py-7 text-white sm:flex-row sm:items-center sm:px-10"><div><p className="text-xs font-semibold uppercase tracking-[.14em] text-amber-400">Good things in your inbox</p><h2 className="mt-2 text-xl font-semibold">Get the latest finds and member-only offers.</h2></div><Button nativeButton={false} className="h-10 shrink-0 rounded-lg bg-amber-400 px-5 font-semibold text-slate-950 hover:bg-amber-300" render={<Link href="/login?screen_hint=signup" />}>Create your account</Button></section>
       </div>
 
-      <footer className="border-t border-slate-200 bg-white"><div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8"><Link href="/" className="text-base font-semibold tracking-[-0.05em] text-slate-900">morrow<span className="text-amber-500">.</span></Link><p>Thoughtful finds for everyday life.</p><p>© {new Date().getFullYear()} Morrow</p></div></footer>
+      <footer className="border-t border-slate-200 bg-white"><div className="mx-auto flex max-w-[1440px] flex-col gap-4 px-4 py-6 text-xs text-slate-500 sm:flex-row sm:items-center sm:justify-between sm:px-8"><Link href="/" className="text-base font-semibold tracking-[-0.05em] text-slate-900">morrow<span className="text-amber-500">.</span></Link><p>Thoughtful finds for everyday life.</p><p>© Morrow</p></div></footer>
     </main>
   );
 }
