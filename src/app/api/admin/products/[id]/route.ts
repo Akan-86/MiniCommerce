@@ -5,6 +5,7 @@ import { getProductsCollection } from "@/lib/products/database";
 import { deleteProductImages, getProductImageFiles, uploadProductImages, validateProductImages } from "@/lib/products/images";
 import { toProductView } from "@/lib/products/types";
 import { readProductInput } from "@/lib/products/validation";
+import { archiveStripeProduct, updateStripeProduct } from "@/lib/products/stripe";
 
 type Context = RouteContext<"/api/admin/products/[id]">;
 
@@ -60,9 +61,10 @@ export async function PATCH(request: Request, context: Context) {
     }
 
     uploadedUrls = await uploadProductImages(id, newFiles);
+    const stripeIds = await updateStripeProduct(current, input.value);
     await products.updateOne(
       { _id: productObjectId },
-      { $set: { name: input.value.name, description: input.value.description, category: input.value.category, priceCents: input.value.priceCents, imageUrls: [...keptUrls, ...uploadedUrls], updatedAt: new Date() } },
+      { $set: { name: input.value.name, description: input.value.description, category: input.value.category, priceCents: input.value.priceCents, ...stripeIds, imageUrls: [...keptUrls, ...uploadedUrls], updatedAt: new Date() } },
     );
     productUpdated = true;
     if (removed.length) {
@@ -91,6 +93,7 @@ export async function DELETE(_request: Request, context: Context) {
     const product = await products.findOne({ _id: productObjectId });
     if (!product) return NextResponse.json({ error: "Product not found." }, { status: 404 });
 
+    await archiveStripeProduct(product);
     await deleteProductImages(id, product.imageUrls);
     await products.deleteOne({ _id: productObjectId });
     return NextResponse.json({ ok: true });
