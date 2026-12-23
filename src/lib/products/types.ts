@@ -10,6 +10,8 @@ export type ProductRecord = {
   sku: string;
   category: ProductCategory;
   priceCents: number;
+  stripeProductId?: string;
+  stripePriceId?: string;
   imageUrls: string[];
   createdAt: Date;
   updatedAt: Date;

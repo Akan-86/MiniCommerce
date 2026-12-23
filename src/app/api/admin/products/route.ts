@@ -5,6 +5,7 @@ import { getProductsCollection } from "@/lib/products/database";
 import { deleteProductImages, getProductImageFiles, uploadProductImages, validateProductImages } from "@/lib/products/images";
 import { toProductView } from "@/lib/products/types";
 import { readProductInput } from "@/lib/products/validation";
+import { archiveStripeProduct, createStripeProduct } from "@/lib/products/stripe";
 
 export async function GET() {
   if (!(await isAdministrator())) return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
@@ -22,6 +23,7 @@ export async function POST(request: Request) {
   if (!(await isAdministrator())) return NextResponse.json({ error: "Administrator access required." }, { status: 403 });
   let uploadedUrls: string[] = [];
   let productId: string | undefined;
+  let stripeIds: { stripeProductId: string; stripePriceId: string } | undefined;
   try {
     const formData = await request.formData();
     const input = readProductInput(formData);
@@ -37,10 +39,12 @@ export async function POST(request: Request) {
 
     productId = new ObjectId().toHexString();
     uploadedUrls = await uploadProductImages(productId, files);
+    stripeIds = await createStripeProduct(input.value, productId);
     const now = new Date();
     const product = {
       _id: new ObjectId(productId),
       ...input.value,
+      ...stripeIds,
       imageUrls: uploadedUrls,
       createdAt: now,
       updatedAt: now,
@@ -48,6 +52,7 @@ export async function POST(request: Request) {
     await products.insertOne(product);
     return NextResponse.json({ id: productId }, { status: 201 });
   } catch (error) {
+    if (stripeIds) await archiveStripeProduct(stripeIds).catch(() => undefined);
     if (uploadedUrls.length && productId) {
       await deleteProductImages(productId, uploadedUrls).catch(() => undefined);
     }
